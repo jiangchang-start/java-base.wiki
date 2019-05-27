@@ -7,3 +7,5 @@ threadLocalA.set("张三");
 String name = threadLocalA.get();
 threadLocalA.remove();
 ```
+# 实现方式
+每个Thread中都包含一个ThreadLocalMap变量，该变量以ThreadLocal作为键
