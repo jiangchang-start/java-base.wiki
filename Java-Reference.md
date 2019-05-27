@@ -44,6 +44,11 @@ After gc: weakReference=null
 可以看到，在进行了gc后，weakReference引用的对象被回收了。
 # 虚引用
 一个对象是否有虚引用的存在，完全不会对其生存时间构成影响，也无法通过虚引用取得一个对象的实例。为一个对象设置虚引用关联的**唯一目的**就是能够在这个对象被垃圾回收器回收掉后收到一个通知。<br/>
-使用PhantomReference类实现虚引用
-# 常引用
-FinalReference 引用类型主要是为虚拟机提供的，提供 _ 对象被gc前需要执行finalize方法的对象_ 的机制。
+使用PhantomReference类实现虚引用：
+```java
+ReferenceQueue<Object> referenceQueue = new ReferenceQueue<>();
+PhantomReference<Object> phantomReference = new PhantomReference(new Object(), referenceQueue);
+```
+可以通过referenceQueue获取将要回收的对象，对其做一些额外操作。
+# Final引用
+FinalReference 引用类型主要是为虚拟机提供的。
