@@ -52,3 +52,5 @@ PhantomReference<Object> phantomReference = new PhantomReference(new Object(), r
 可以通过referenceQueue获取将要回收的对象，对其做一些额外操作。
 # Final引用
 FinalReference 引用类型主要是为虚拟机提供的。
+# 优秀资源
+[Java Reference详解](https://my.oschina.net/robinyao/blog/829983)
