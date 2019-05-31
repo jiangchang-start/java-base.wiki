@@ -1,6 +1,7 @@
 # AbstractQueuedSynchronizer
 AQS的Javadoc描述是：提供了一种依赖于FIFO等待队列的同步器框架。具体实现的时候只需要实现类中的某些方法即可。 
 * AQS中包含一个volatile的state变量用来表示共享资源
+* AQA中包含 head、tail 节点，head节点表示获取了资源的线程，tail 节点则用来插入新的节点
 * 同时包含一个CLH队列用来保存竞争资源的线程。 
 ```
       +------+  prev +-----+       +-----+ 
