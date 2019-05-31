@@ -16,8 +16,8 @@ AQS的Javadoc描述是：提供了一种依赖于FIFO等待队列的同步器框
 ```java
    public final void acquire(int arg) {
         if (!tryAcquire(arg) &&
-            acquireQueued(addWaiter(Node.EXCLUSIVE), arg))
-            selfInterrupt();
+            acquireQueued(addWaiter(Node.EXCLUSIVE), arg)) // acquireQueued 返回的是是否中断过，由于里面调用了Thread.interrupted()方法，导致中断状态擦除，因此需要再次调用interrupt方法来设置中断状态
+            selfInterrupt(); // 中断过则需要重置中断标志
     }
 ```
 tryAcquire函数用来直接尝试获得锁，acquireQueued通过FIFO队列，当节点处于第二个节点时去尝试调用节点。
